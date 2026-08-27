@@ -1,0 +1,2344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>WordQuest - Learn English by Playing</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+    <div class="card">
+
+
+        <!-- ================================
+             HOME SCREEN
+        ================================= -->
+
+        <section id="homeScreen">
+
+            <div class="logo">
+
+                <h1>
+                    🎯 Word<span>Quest</span>
+                </h1>
+
+                <p>
+                    🎮 Learn English • Play • Speak • Improve 🚀
+                </p>
+
+            </div>
+
+
+            <div class="level-title">
+
+                <h2>
+                    🌟 Choose Your Level
+                </h2>
+
+                <p>
+                    Apni English journey ka level choose karo 👇
+                </p>
+
+            </div>
+
+
+            <div class="levels">
+
+
+                <button
+                    class="level beginner"
+                    onclick="startGame('beginner')">
+
+                    <span class="emoji">🟢</span>
+
+                    <h2>Beginner</h2>
+
+                    <p>
+                        Easy daily-use English words
+                    </p>
+
+                </button>
+
+
+                <button
+                    class="level medium"
+                    onclick="startGame('medium')">
+
+                    <span class="emoji">🟡</span>
+
+                    <h2>Medium</h2>
+
+                    <p>
+                        Useful communication vocabulary
+                    </p>
+
+                </button>
+
+
+                <button
+                    class="level hard"
+                    onclick="startGame('hard')">
+
+                    <span class="emoji">🔴</span>
+
+                    <h2>Hard</h2>
+
+                    <p>
+                        Advanced English vocabulary
+                    </p>
+
+                </button>
+
+
+            </div>
+
+
+            <div class="home-tip">
+
+                💡 Daily practice karo aur apni English improve karo!
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================================
+             GAME SCREEN
+        ================================= -->
+
+        <section id="gameScreen" class="hidden">
+
+
+            <div class="topbar">
+
+
+                <button
+                    class="back-btn"
+                    onclick="goHome()">
+
+                    ← Levels
+
+                </button>
+
+
+                <div
+                    class="level-badge"
+                    id="levelBadge">
+
+                    BEGINNER
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- STATS -->
+
+            <div class="stats">
+
+
+                <div class="stat">
+
+                    <small>
+                        ⭐ Score
+                    </small>
+
+                    <strong id="score">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <small>
+                        📚 Question
+                    </small>
+
+                    <strong id="questionNumber">
+                        1/10
+                    </strong>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <small>
+                        🔥 Streak
+                    </small>
+
+                    <strong id="streak">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div class="stat">
+
+                    <small>
+                        🏆 Best
+                    </small>
+
+                    <strong id="bestScore">
+                        0
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- PROGRESS -->
+
+            <div class="progress-container">
+
+                <div
+                    class="progress"
+                    id="progress">
+
+                </div>
+
+            </div>
+
+
+
+            <!-- QUESTION -->
+
+            <div class="question">
+
+
+                <div class="question-label">
+
+                    LEARN THIS WORD
+
+                </div>
+
+
+                <div
+                    class="word"
+                    id="word">
+
+                    Ability
+
+                </div>
+
+
+                <div
+                    class="pronunciation"
+                    id="pronunciation">
+
+                    /əˈbɪləti/
+
+                </div>
+
+
+                <button
+                    class="speak-word"
+                    onclick="speakWord()">
+
+                    🔊 Listen Word
+
+                </button>
+
+
+                <div class="instruction">
+
+                    🤔 What is the correct meaning?
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- OPTIONS -->
+
+            <div
+                class="options"
+                id="options">
+
+            </div>
+
+
+
+            <!-- FEEDBACK -->
+
+            <div
+                class="feedback"
+                id="feedback">
+
+            </div>
+
+
+
+            <!-- EXPLANATION -->
+
+            <div
+                class="example-box"
+                id="exampleBox">
+
+
+                <h3>
+                    📚 Meaning
+                </h3>
+
+
+                <div
+                    class="meaning"
+                    id="meaning">
+
+                </div>
+
+
+
+                <h3>
+                    💬 Example Sentence
+                </h3>
+
+
+                <div
+                    class="example"
+                    id="example">
+
+                </div>
+
+
+
+                <div class="voice-buttons">
+
+
+                    <button
+                        class="voice-btn"
+                        onclick="speakExample()">
+
+                        🔊 Listen Example
+
+                    </button>
+
+
+                    <button
+                        class="voice-btn"
+                        onclick="speakHinglishExplanation()">
+
+                        🇮🇳 Hinglish Explanation
+
+                    </button>
+
+
+                </div>
+
+
+
+                <!-- SPEAKING -->
+
+                <div class="speaking-box">
+
+
+                    <h3>
+                        🎤 Speaking Practice
+                    </h3>
+
+
+                    <p>
+                        Sentence ko loud bolo aur
+                        English practice karo.
+                    </p>
+
+
+                    <button
+                        class="mic-btn"
+                        onclick="startSpeakingPractice()">
+
+                        🎤 Start Speaking
+
+                    </button>
+
+
+                    <p id="speechResult">
+
+                        Microphone button dabao
+                        aur sentence bolo.
+
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- NEXT -->
+
+            <button
+                class="next hidden"
+                id="nextBtn">
+
+                Next Question ➡️
+
+            </button>
+
+
+        </section>
+
+
+
+        <!-- ================================
+             RESULT SCREEN
+        ================================= -->
+
+        <section
+            id="resultScreen"
+            class="hidden result">
+
+
+            <div class="trophy">
+
+                🏆
+
+            </div>
+
+
+            <h2>
+                Game Complete!
+            </h2>
+
+
+            <div
+                class="final-score"
+                id="finalScore">
+
+                0/100
+
+            </div>
+
+
+            <p
+                id="resultMessage">
+
+                Great job!
+
+            </p>
+
+
+            <div
+                class="progress-message"
+                id="progressMessage">
+
+            </div>
+
+
+            <button
+                class="restart"
+                onclick="goHome()">
+
+                🔄 Play Again
+
+            </button>
+
+
+        </section>
+
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+
+/* =====================================================
+   VOCABULARY DATABASE
+===================================================== */
+
+
+const vocabulary = {
+
+
+    /* =====================================
+       BEGINNER
+    ===================================== */
+
+    beginner: [
+
+        {
+            word: "Ability",
+            meaning: "kisi kaam ko karne ki capacity",
+            example: "I have the ability to learn quickly.",
+            pronunciation: "/əˈbɪləti/"
+        },
+
+        {
+            word: "Active",
+            meaning: "sakriya",
+            example: "I try to stay active every day.",
+            pronunciation: "/ˈæktɪv/"
+        },
+
+        {
+            word: "Beautiful",
+            meaning: "sundar",
+            example: "This place is beautiful.",
+            pronunciation: "/ˈbjuːtɪfəl/"
+        },
+
+        {
+            word: "Brave",
+            meaning: "bahadur",
+            example: "He is a brave person.",
+            pronunciation: "/breɪv/"
+        },
+
+        {
+            word: "Calm",
+            meaning: "shaant",
+            example: "Please stay calm.",
+            pronunciation: "/kɑːm/"
+        },
+
+        {
+            word: "Careful",
+            meaning: "saavdhaan",
+            example: "Be careful while crossing the road.",
+            pronunciation: "/ˈkeəfəl/"
+        },
+
+        {
+            word: "Choose",
+            meaning: "chunna",
+            example: "Choose the correct answer.",
+            pronunciation: "/tʃuːz/"
+        },
+
+        {
+            word: "Confident",
+            meaning: "aatmavishvaasi",
+            example: "I want to become more confident.",
+            pronunciation: "/ˈkɒnfɪdənt/"
+        },
+
+        {
+            word: "Decide",
+            meaning: "nirnay lena",
+            example: "I need to decide what to do.",
+            pronunciation: "/dɪˈsaɪd/"
+        },
+
+        {
+            word: "Easy",
+            meaning: "aasaan",
+            example: "This question is easy.",
+            pronunciation: "/ˈiːzi/"
+        },
+
+        {
+            word: "Friendly",
+            meaning: "milansaar",
+            example: "She is very friendly.",
+            pronunciation: "/ˈfrendli/"
+        },
+
+        {
+            word: "Happy",
+            meaning: "khush",
+            example: "I am happy today.",
+            pronunciation: "/ˈhæpi/"
+        },
+
+        {
+            word: "Improve",
+            meaning: "behtar banana",
+            example: "I want to improve my English.",
+            pronunciation: "/ɪmˈpruːv/"
+        },
+
+        {
+            word: "Kind",
+            meaning: "dayalu",
+            example: "He is kind to everyone.",
+            pronunciation: "/kaɪnd/"
+        },
+
+        {
+            word: "Learn",
+            meaning: "seekhna",
+            example: "I learn something new every day.",
+            pronunciation: "/lɜːrn/"
+        },
+
+        {
+            word: "Listen",
+            meaning: "sunna",
+            example: "Please listen carefully.",
+            pronunciation: "/ˈlɪsən/"
+        },
+
+        {
+            word: "Polite",
+            meaning: "vinamra",
+            example: "Always be polite to others.",
+            pronunciation: "/pəˈlaɪt/"
+        },
+
+        {
+            word: "Practice",
+            meaning: "abhyaas karna",
+            example: "I practice English every day.",
+            pronunciation: "/ˈpræktɪs/"
+        },
+
+        {
+            word: "Ready",
+            meaning: "taiyaar",
+            example: "I am ready for the interview.",
+            pronunciation: "/ˈredi/"
+        },
+
+        {
+            word: "Speak",
+            meaning: "bolna",
+            example: "I want to speak English confidently.",
+            pronunciation: "/spiːk/"
+        },
+
+        {
+            word: "Understand",
+            meaning: "samajhna",
+            example: "I understand the question.",
+            pronunciation: "/ˌʌndəˈstænd/"
+        },
+
+        {
+            word: "Useful",
+            meaning: "upyogi",
+            example: "This advice is very useful.",
+            pronunciation: "/ˈjuːsfəl/"
+        },
+
+        {
+            word: "Visit",
+            meaning: "mulaakaat karna",
+            example: "I want to visit Delhi.",
+            pronunciation: "/ˈvɪzɪt/"
+        },
+
+        {
+            word: "Welcome",
+            meaning: "swaagat karna",
+            example: "You are always welcome here.",
+            pronunciation: "/ˈwelkəm/"
+        }
+
+    ],
+
+
+
+    /* =====================================
+       MEDIUM
+    ===================================== */
+
+    medium: [
+
+        {
+            word: "Accurate",
+            meaning: "sateek",
+            example: "Please give me accurate information.",
+            pronunciation: "/ˈækjərət/"
+        },
+
+        {
+            word: "Ambitious",
+            meaning: "mahatvaakaankshi",
+            example: "She is ambitious about her career.",
+            pronunciation: "/æmˈbɪʃəs/"
+        },
+
+        {
+            word: "Appreciate",
+            meaning: "saraahna karna",
+            example: "I really appreciate your help.",
+            pronunciation: "/əˈpriːʃieɪt/"
+        },
+
+        {
+            word: "Communicate",
+            meaning: "apne ideas ko clearly express karna",
+            example: "We need to communicate clearly.",
+            pronunciation: "/kəˈmjuːnɪkeɪt/"
+        },
+
+        {
+            word: "Curious",
+            meaning: "jaanane ke liye utsuk",
+            example: "I am curious to know the answer.",
+            pronunciation: "/ˈkjʊəriəs/"
+        },
+
+        {
+            word: "Effective",
+            meaning: "prabhaavi",
+            example: "This is an effective method.",
+            pronunciation: "/ɪˈfektɪv/"
+        },
+
+        {
+            word: "Efficient",
+            meaning: "kushal",
+            example: "She is an efficient worker.",
+            pronunciation: "/ɪˈfɪʃənt/"
+        },
+
+        {
+            word: "Encourage",
+            meaning: "protsahit karna",
+            example: "My teacher encouraged me to speak.",
+            pronunciation: "/ɪnˈkʌrɪdʒ/"
+        },
+
+        {
+            word: "Essential",
+            meaning: "bahut zaroori",
+            example: "Communication skills are essential.",
+            pronunciation: "/ɪˈsenʃəl/"
+        },
+
+        {
+            word: "Flexible",
+            meaning: "situation ke according change hone wala",
+            example: "You should be flexible at work.",
+            pronunciation: "/ˈfleksəbəl/"
+        },
+
+        {
+            word: "Generous",
+            meaning: "udaar",
+            example: "He is generous with his time.",
+            pronunciation: "/ˈdʒenərəs/"
+        },
+
+        {
+            word: "Honest",
+            meaning: "imaandaar",
+            example: "Always be honest with yourself.",
+            pronunciation: "/ˈɒnɪst/"
+        },
+
+        {
+            word: "Influence",
+            meaning: "prabhaav",
+            example: "Friends can influence our decisions.",
+            pronunciation: "/ˈɪnfluəns/"
+        },
+
+        {
+            word: "Motivate",
+            meaning: "prerit karna",
+            example: "Good teachers motivate students.",
+            pronunciation: "/ˈməʊtɪveɪt/"
+        },
+
+        {
+            word: "Opportunity",
+            meaning: "avsar",
+            example: "This is a great opportunity.",
+            pronunciation: "/ˌɒpəˈtjuːnəti/"
+        },
+
+        {
+            word: "Patient",
+            meaning: "dhairyavaan",
+            example: "Be patient while learning.",
+            pronunciation: "/ˈpeɪʃənt/"
+        },
+
+        {
+            word: "Professional",
+            meaning: "vyaavasaayik",
+            example: "He has a professional attitude.",
+            pronunciation: "/prəˈfeʃənəl/"
+        },
+
+        {
+            word: "Reliable",
+            meaning: "vishvasniya",
+            example: "He is a reliable friend.",
+            pronunciation: "/rɪˈlaɪəbəl/"
+        },
+
+        {
+            word: "Respect",
+            meaning: "samman karna",
+            example: "We should respect everyone.",
+            pronunciation: "/rɪˈspekt/"
+        },
+
+        {
+            word: "Success",
+            meaning: "safalta",
+            example: "Hard work leads to success.",
+            pronunciation: "/səkˈses/"
+        },
+
+        {
+            word: "Suggest",
+            meaning: "sujhaav dena",
+            example: "Can you suggest a better idea?",
+            pronunciation: "/səˈdʒest/"
+        },
+
+        {
+            word: "Valuable",
+            meaning: "moolyavaan",
+            example: "Your advice is valuable to me.",
+            pronunciation: "/ˈvæljuəbəl/"
+        }
+
+    ],
+
+
+
+    /* =====================================
+       HARD
+    ===================================== */
+
+    hard: [
+
+        {
+            word: "Articulate",
+            meaning: "ideas ko clearly express karne wala",
+            example: "She is articulate and communicates her ideas clearly.",
+            pronunciation: "/ɑːrˈtɪkjələt/"
+        },
+
+        {
+            word: "Authentic",
+            meaning: "asli ya real",
+            example: "Try to be authentic when you communicate.",
+            pronunciation: "/ɔːˈθentɪk/"
+        },
+
+        {
+            word: "Coherent",
+            meaning: "clear aur logical",
+            example: "He gave a coherent explanation.",
+            pronunciation: "/kəʊˈhɪərənt/"
+        },
+
+        {
+            word: "Compelling",
+            meaning: "bahut prabhaavshaali",
+            example: "She gave a compelling presentation.",
+            pronunciation: "/kəmˈpelɪŋ/"
+        },
+
+        {
+            word: "Concise",
+            meaning: "kam words mein clear",
+            example: "Keep your answer concise and clear.",
+            pronunciation: "/kənˈsaɪs/"
+        },
+
+        {
+            word: "Diligent",
+            meaning: "mehnati aur careful",
+            example: "He is a diligent student.",
+            pronunciation: "/ˈdɪlɪdʒənt/"
+        },
+
+        {
+            word: "Empathy",
+            meaning: "dusron ki feelings ko samajhne ki ability",
+            example: "Empathy is important in communication.",
+            pronunciation: "/ˈempəθi/"
+        },
+
+        {
+            word: "Fluent",
+            meaning: "bina zyada rukawat ke language bolna",
+            example: "She is fluent in English.",
+            pronunciation: "/ˈfluːənt/"
+        },
+
+        {
+            word: "Persuasive",
+            meaning: "dusron ko convince karne wala",
+            example: "He gave a persuasive argument.",
+            pronunciation: "/pəˈsweɪsɪv/"
+        },
+
+        {
+            word: "Proficient",
+            meaning: "kisi kaam mein skilled",
+            example: "She is proficient in English.",
+            pronunciation: "/prəˈfɪʃənt/"
+        },
+
+        {
+            word: "Resilient",
+            meaning: "mushkilon se recover karne wala",
+            example: "Successful people are often resilient.",
+            pronunciation: "/rɪˈzɪliənt/"
+        },
+
+        {
+            word: "Subtle",
+            meaning: "bahut halka ya difficult to notice",
+            example: "There was a subtle change in his voice.",
+            pronunciation: "/ˈsʌtəl/"
+        },
+
+        {
+            word: "Versatile",
+            meaning: "kai different kaam karne mein capable",
+            example: "He is a versatile professional.",
+            pronunciation: "/ˈvɜːrsətaɪl/"
+        },
+
+        {
+            word: "Elaborate",
+            meaning: "detail mein explain karna",
+            example: "Please elaborate on your idea.",
+            pronunciation: "/ɪˈlæbəreɪt/"
+        },
+
+        {
+            word: "Inevitable",
+            meaning: "jise avoid nahi kiya ja sakta",
+            example: "Change is inevitable.",
+            pronunciation: "/ɪnˈevɪtəbəl/"
+        },
+
+        {
+            word: "Nevertheless",
+            meaning: "phir bhi",
+            example: "It was difficult; nevertheless, we succeeded.",
+            pronunciation: "/ˌnevəðəˈles/"
+        },
+
+        {
+            word: "Perspective",
+            meaning: "drishtikon ya point of view",
+            example: "Everyone has a different perspective.",
+            pronunciation: "/pəˈspektɪv/"
+        },
+
+        {
+            word: "Sophisticated",
+            meaning: "advanced aur well-developed",
+            example: "He has a sophisticated understanding of business.",
+            pronunciation: "/səˈfɪstɪkeɪtɪd/"
+        },
+
+        {
+            word: "Substantial",
+            meaning: "kaafi bada ya important",
+            example: "The project requires substantial effort.",
+            pronunciation: "/səbˈstænʃəl/"
+        },
+
+        {
+            word: "Thorough",
+            meaning: "poori tarah se aur carefully",
+            example: "Please give the document a thorough review.",
+            pronunciation: "/ˈθʌrə/"
+        },
+
+        {
+            word: "Transparent",
+            meaning: "clear aur open",
+            example: "The company should be transparent.",
+            pronunciation: "/trænsˈpærənt/"
+        },
+
+        {
+            word: "Unprecedented",
+            meaning: "jiska pehle koi example na ho",
+            example: "The situation was unprecedented.",
+            pronunciation: "/ʌnˈpresɪdentɪd/"
+        },
+
+        {
+            word: "Vulnerable",
+            meaning: "easily affected ya harmed",
+            example: "We should protect vulnerable people.",
+            pronunciation: "/ˈvʌlnərəbəl/"
+        }
+
+    ]
+
+};
+
+
+
+/* =====================================================
+   GAME VARIABLES
+===================================================== */
+
+let selectedLevel = "";
+
+let questions = [];
+
+let currentQuestion = 0;
+
+let score = 0;
+
+let streak = 0;
+
+let answered = false;
+
+const TOTAL_QUESTIONS = 10;
+
+
+
+/* =====================================================
+   HTML ELEMENTS
+===================================================== */
+
+const homeScreen =
+    document.getElementById("homeScreen");
+
+const gameScreen =
+    document.getElementById("gameScreen");
+
+const resultScreen =
+    document.getElementById("resultScreen");
+
+const wordElement =
+    document.getElementById("word");
+
+const pronunciationElement =
+    document.getElementById("pronunciation");
+
+const optionsElement =
+    document.getElementById("options");
+
+const feedbackElement =
+    document.getElementById("feedback");
+
+const meaningElement =
+    document.getElementById("meaning");
+
+const exampleElement =
+    document.getElementById("example");
+
+const exampleBox =
+    document.getElementById("exampleBox");
+
+const nextBtn =
+    document.getElementById("nextBtn");
+
+const scoreElement =
+    document.getElementById("score");
+
+const streakElement =
+    document.getElementById("streak");
+
+const questionNumberElement =
+    document.getElementById("questionNumber");
+
+const progressElement =
+    document.getElementById("progress");
+
+const levelBadge =
+    document.getElementById("levelBadge");
+
+const bestScoreElement =
+    document.getElementById("bestScore");
+
+
+
+/* =====================================================
+   PERMANENT WORD PROGRESS
+===================================================== */
+
+
+/*
+    Get already played words.
+
+    localStorage browser mein data save karta hai.
+
+    Example:
+
+    WordQuestProgress =
+    {
+        beginner: ["Ability","Active"],
+        medium: ["Accurate"],
+        hard: []
+    }
+*/
+
+
+function getPlayedWords(level) {
+
+    const saved =
+        localStorage.getItem(
+            "WordQuestProgress"
+        );
+
+
+    if (!saved) {
+
+        return [];
+
+    }
+
+
+    const data =
+        JSON.parse(saved);
+
+
+    return data[level] || [];
+
+}
+
+
+
+/* =====================================================
+   SAVE PLAYED WORD
+===================================================== */
+
+function savePlayedWord(level, word) {
+
+    let saved =
+        localStorage.getItem(
+            "WordQuestProgress"
+        );
+
+
+    let data;
+
+
+    if (saved) {
+
+        data =
+            JSON.parse(saved);
+
+    }
+    else {
+
+        data = {
+
+            beginner: [],
+            medium: [],
+            hard: []
+
+        };
+
+    }
+
+
+    if (
+        !data[level]
+            .includes(word)
+    ) {
+
+        data[level].push(word);
+
+    }
+
+
+    localStorage.setItem(
+        "WordQuestProgress",
+        JSON.stringify(data)
+    );
+
+}
+
+
+
+/* =====================================================
+   RESET LEVEL WHEN ALL WORDS ARE COMPLETED
+===================================================== */
+
+function resetLevelIfCompleted(level) {
+
+    const played =
+        getPlayedWords(level);
+
+
+    const total =
+        vocabulary[level].length;
+
+
+    if (
+        played.length >= total
+    ) {
+
+        let saved =
+            localStorage.getItem(
+                "WordQuestProgress"
+            );
+
+
+        let data =
+            JSON.parse(saved);
+
+
+        data[level] = [];
+
+
+        localStorage.setItem(
+            "WordQuestProgress",
+            JSON.stringify(data)
+        );
+
+
+        return true;
+
+    }
+
+
+    return false;
+
+}
+
+
+
+/* =====================================================
+   CREATE QUESTIONS
+===================================================== */
+
+function createQuestions(level) {
+
+
+    /*
+        Check whether all words have already
+        been completed.
+    */
+
+    resetLevelIfCompleted(level);
+
+
+    const played =
+        getPlayedWords(level);
+
+
+    /*
+        Only select words which have not
+        been played before.
+    */
+
+    let available =
+        vocabulary[level].filter(
+            item =>
+            !played.includes(
+                item.word
+            )
+        );
+
+
+    /*
+        Shuffle available words.
+    */
+
+    available =
+        available.sort(
+            () =>
+            Math.random() - 0.5
+        );
+
+
+    /*
+        Select maximum 10 words.
+    */
+
+    return available.slice(
+        0,
+        TOTAL_QUESTIONS
+    );
+
+}
+
+
+
+/* =====================================================
+   START GAME
+===================================================== */
+
+function startGame(level) {
+
+    selectedLevel =
+        level;
+
+
+    questions =
+        createQuestions(level);
+
+
+    /*
+        Safety check.
+    */
+
+    if (
+        questions.length === 0
+    ) {
+
+        resetLevelIfCompleted(level);
+
+        questions =
+            createQuestions(level);
+
+    }
+
+
+    currentQuestion = 0;
+
+    score = 0;
+
+    streak = 0;
+
+
+    scoreElement.textContent =
+        "0";
+
+
+    streakElement.textContent =
+        "0";
+
+
+    bestScoreElement.textContent =
+        localStorage.getItem(
+            "WordQuestBest_" + level
+        ) || "0";
+
+
+    levelBadge.textContent =
+        level.toUpperCase();
+
+
+    homeScreen.classList.add(
+        "hidden"
+    );
+
+
+    resultScreen.classList.add(
+        "hidden"
+    );
+
+
+    gameScreen.classList.remove(
+        "hidden"
+    );
+
+
+    loadQuestion();
+
+
+    setTimeout(
+        speakStart,
+        700
+    );
+
+}
+
+
+
+/* =====================================================
+   LOAD QUESTION
+===================================================== */
+
+function loadQuestion() {
+
+    answered = false;
+
+
+    feedbackElement.textContent =
+        "";
+
+
+    nextBtn.classList.add(
+        "hidden"
+    );
+
+
+    exampleBox.style.display =
+        "none";
+
+
+    const question =
+        questions[currentQuestion];
+
+
+    wordElement.textContent =
+        question.word;
+
+
+    pronunciationElement.textContent =
+        question.pronunciation;
+
+
+    questionNumberElement.textContent =
+        `${currentQuestion + 1}/${questions.length}`;
+
+
+    progressElement.style.width =
+        `${(currentQuestion / questions.length) * 100}%`;
+
+
+    optionsElement.innerHTML =
+        "";
+
+
+    /*
+        Get wrong meanings.
+    */
+
+    let wrongAnswers =
+        vocabulary[selectedLevel]
+
+        .filter(
+            item =>
+            item.meaning !==
+            question.meaning
+        )
+
+        .map(
+            item =>
+            item.meaning
+        )
+
+        .sort(
+            () =>
+            Math.random() - 0.5
+        )
+
+        .slice(
+            0,
+            3
+        );
+
+
+    /*
+        Correct + wrong answers.
+    */
+
+    let answers = [
+
+        question.meaning,
+
+        ...wrongAnswers
+
+    ];
+
+
+    /*
+        Shuffle answers.
+    */
+
+    answers =
+        answers.sort(
+            () =>
+            Math.random() - 0.5
+        );
+
+
+    /*
+        Create buttons.
+    */
+
+    answers.forEach(
+        answer => {
+
+
+            const button =
+                document.createElement(
+                    "button"
+                );
+
+
+            button.className =
+                "option";
+
+
+            button.textContent =
+                answer;
+
+
+            button.onclick =
+                () =>
+                checkAnswer(
+                    button,
+                    answer
+                );
+
+
+            optionsElement.appendChild(
+                button
+            );
+
+        }
+    );
+
+
+    /*
+        Automatically speak the word.
+    */
+
+    setTimeout(
+        () => {
+
+            speakEnglish(
+                `The word is ${question.word}.`
+            );
+
+        },
+        500
+    );
+
+}
+
+
+
+/* =====================================================
+   CHECK ANSWER
+===================================================== */
+
+function checkAnswer(
+    button,
+    selectedAnswer
+) {
+
+    if (answered) {
+
+        return;
+
+    }
+
+
+    answered = true;
+
+
+    const question =
+        questions[currentQuestion];
+
+
+    const correctAnswer =
+        question.meaning;
+
+
+    const buttons =
+        document.querySelectorAll(
+            ".option"
+        );
+
+
+    buttons.forEach(
+        btn => {
+
+            btn.style.pointerEvents =
+                "none";
+
+        }
+    );
+
+
+    /* =============================
+       CORRECT
+    ============================= */
+
+    if (
+        selectedAnswer ===
+        correctAnswer
+    ) {
+
+
+        button.classList.add(
+            "correct"
+        );
+
+
+        score += 10;
+
+        streak++;
+
+
+        feedbackElement.textContent =
+            "🎉 Correct! Bahut badhiya! Aapne sahi uttar diya.";
+
+
+        feedbackElement.style.color =
+            "#16a34a";
+
+
+        speakCorrect();
+
+    }
+
+
+    /* =============================
+       WRONG
+    ============================= */
+
+    else {
+
+
+        button.classList.add(
+            "wrong"
+        );
+
+
+        streak = 0;
+
+
+        feedbackElement.textContent =
+            "❌ Wrong! Koi baat nahi, practice karte raho.";
+
+
+        feedbackElement.style.color =
+            "#dc2626";
+
+
+        buttons.forEach(
+            btn => {
+
+                if (
+                    btn.textContent ===
+                    correctAnswer
+                ) {
+
+                    btn.classList.add(
+                        "correct"
+                    );
+
+                }
+
+            }
+        );
+
+
+        speakWrong(
+            correctAnswer
+        );
+
+    }
+
+
+    scoreElement.textContent =
+        score;
+
+
+    streakElement.textContent =
+        streak;
+
+
+    /*
+        SAVE WORD AS PLAYED.
+
+        Isliye next game mein
+        ye word automatically skip hoga.
+    */
+
+    savePlayedWord(
+        selectedLevel,
+        question.word
+    );
+
+
+    showExplanation();
+
+}
+
+
+
+/* =====================================================
+   SHOW EXPLANATION
+===================================================== */
+
+function showExplanation() {
+
+    const question =
+        questions[currentQuestion];
+
+
+    meaningElement.textContent =
+        question.meaning;
+
+
+    exampleElement.textContent =
+        `"${question.example}"`;
+
+
+    exampleBox.style.display =
+        "block";
+
+
+    nextBtn.classList.remove(
+        "hidden"
+    );
+
+}
+
+
+
+/* =====================================================
+   NEXT QUESTION
+===================================================== */
+
+nextBtn.addEventListener(
+    "click",
+    () => {
+
+
+        currentQuestion++;
+
+
+        if (
+            currentQuestion >=
+            questions.length
+        ) {
+
+            showResult();
+
+        }
+        else {
+
+            loadQuestion();
+
+        }
+
+    }
+);
+
+
+
+/* =====================================================
+   RESULT
+===================================================== */
+
+function showResult() {
+
+    gameScreen.classList.add(
+        "hidden"
+    );
+
+
+    resultScreen.classList.remove(
+        "hidden"
+    );
+
+
+    const maxScore =
+        questions.length * 10;
+
+
+    document.getElementById(
+        "finalScore"
+    ).textContent =
+        `${score}/${maxScore}`;
+
+
+    const percentage =
+        (score / maxScore) * 100;
+
+
+    /*
+        BEST SCORE
+    */
+
+    const oldBest =
+        Number(
+            localStorage.getItem(
+                "WordQuestBest_" +
+                selectedLevel
+            ) || 0
+        );
+
+
+    if (
+        score > oldBest
+    ) {
+
+        localStorage.setItem(
+            "WordQuestBest_" +
+            selectedLevel,
+            score
+        );
+
+    }
+
+
+    let message;
+
+
+    if (
+        percentage === 100
+    ) {
+
+        message =
+            "Shabash! Perfect score! Aap Vocabulary Master ban rahe ho.";
+
+    }
+
+    else if (
+        percentage >= 80
+    ) {
+
+        message =
+            "Bahut badhiya! Aapki English vocabulary strong ho rahi hai.";
+
+    }
+
+    else if (
+        percentage >= 60
+    ) {
+
+        message =
+            "Good job! Thodi aur practice karke aap aur better kar sakte ho.";
+
+    }
+
+    else {
+
+        message =
+            "Koi baat nahi. Daily practice karo, aapki English zaroor improve hogi.";
+
+    }
+
+
+    document.getElementById(
+        "resultMessage"
+    ).textContent =
+        message;
+
+
+    /*
+        Show vocabulary progress.
+    */
+
+    const played =
+        getPlayedWords(
+            selectedLevel
+        );
+
+
+    const total =
+        vocabulary[selectedLevel].length;
+
+
+    const remaining =
+        total - played.length;
+
+
+    const progressMessage =
+        document.getElementById(
+            "progressMessage"
+        );
+
+
+    if (
+        remaining > 0
+    ) {
+
+        progressMessage.textContent =
+            `📚 ${remaining} new words are waiting for you!`;
+
+    }
+    else {
+
+        progressMessage.textContent =
+            "🎉 You completed all words! A new vocabulary cycle will start next time.";
+
+    }
+
+
+    setTimeout(
+        () => {
+
+            speakHindi(
+                message
+            );
+
+        },
+        500
+    );
+
+}
+
+
+
+/* =====================================================
+   VOICE SYSTEM
+===================================================== */
+
+let voices = [];
+
+
+function loadVoices() {
+
+    voices =
+        window.speechSynthesis
+            .getVoices();
+
+}
+
+
+loadVoices();
+
+
+if (
+    "onvoiceschanged"
+    in speechSynthesis
+) {
+
+    speechSynthesis.onvoiceschanged =
+        loadVoices;
+
+}
+
+
+
+/* =====================================================
+   ENGLISH VOICE
+===================================================== */
+
+function getEnglishVoice() {
+
+    let voice =
+        voices.find(
+            v =>
+            v.lang
+                .toLowerCase()
+                .startsWith(
+                    "en-in"
+                )
+        );
+
+
+    if (voice) {
+
+        return voice;
+
+    }
+
+
+    return voices.find(
+        v =>
+        v.lang
+            .toLowerCase()
+            .startsWith(
+                "en"
+            )
+    );
+
+}
+
+
+
+/* =====================================================
+   HINDI VOICE
+===================================================== */
+
+function getHindiVoice() {
+
+    let voice =
+        voices.find(
+            v =>
+            v.lang
+                .toLowerCase()
+                .startsWith(
+                    "hi-in"
+                )
+        );
+
+
+    if (voice) {
+
+        return voice;
+
+    }
+
+
+    return voices.find(
+        v =>
+        v.lang
+            .toLowerCase()
+            .startsWith(
+                "hi"
+            )
+    );
+
+}
+
+
+
+/* =====================================================
+   ENGLISH SPEECH
+===================================================== */
+
+function speakEnglish(text) {
+
+    if (
+        !("speechSynthesis" in window)
+    ) {
+
+        return;
+
+    }
+
+
+    speechSynthesis.cancel();
+
+
+    const speech =
+        new SpeechSynthesisUtterance(
+            text
+        );
+
+
+    const voice =
+        getEnglishVoice();
+
+
+    if (voice) {
+
+        speech.voice =
+            voice;
+
+        speech.lang =
+            voice.lang;
+
+    }
+    else {
+
+        speech.lang =
+            "en-US";
+
+    }
+
+
+    speech.pitch =
+        1.12;
+
+
+    speech.rate =
+        0.90;
+
+
+    speech.volume =
+        1;
+
+
+    speechSynthesis.speak(
+        speech
+    );
+
+}
+
+
+
+/* =====================================================
+   HINDI / HINGLISH SPEECH
+===================================================== */
+
+function speakHindi(text) {
+
+    if (
+        !("speechSynthesis" in window)
+    ) {
+
+        return;
+
+    }
+
+
+    speechSynthesis.cancel();
+
+
+    const speech =
+        new SpeechSynthesisUtterance(
+            text
+        );
+
+
+    const voice =
+        getHindiVoice();
+
+
+    if (voice) {
+
+        speech.voice =
+            voice;
+
+        speech.lang =
+            voice.lang;
+
+    }
+    else {
+
+        speech.lang =
+            "hi-IN";
+
+    }
+
+
+    speech.pitch =
+        1.15;
+
+
+    speech.rate =
+        0.88;
+
+
+    speech.volume =
+        1;
+
+
+    speechSynthesis.speak(
+        speech
+    );
+
+}
+
+
+
+/* =====================================================
+   VOICE MESSAGES
+===================================================== */
+
+function speakCorrect() {
+
+    speakHindi(
+        "Bahut badhiya! Aapne sahi uttar diya."
+    );
+
+}
+
+
+function speakWrong(correctAnswer) {
+
+    speakHindi(
+        "Oops! Aapka uttar galat hai. " +
+        "Sahi uttar hai " +
+        correctAnswer
+    );
+
+}
+
+
+function speakStart() {
+
+    speakHindi(
+        "Chaliye game shuru karte hain. Dhyan se answer dijiye."
+    );
+
+}
+
+
+
+/* =====================================================
+   SPEAK CURRENT WORD
+===================================================== */
+
+function speakWord() {
+
+    const question =
+        questions[currentQuestion];
+
+
+    speakEnglish(
+        question.word
+    );
+
+}
+
+
+
+/* =====================================================
+   SPEAK EXAMPLE
+===================================================== */
+
+function speakExample() {
+
+    const question =
+        questions[currentQuestion];
+
+
+    speakEnglish(
+        question.example
+    );
+
+}
+
+
+
+/* =====================================================
+   HINGLISH EXPLANATION
+===================================================== */
+
+function speakHindiExplanation() {
+
+    const question =
+        questions[currentQuestion];
+
+
+    speakHindi(
+        "Is word ka matlab hai " +
+        question.meaning
+    );
+
+
+    setTimeout(
+        () => {
+
+            speakEnglish(
+                "For example, " +
+                question.example
+            );
+
+        },
+        2200
+    );
+
+}
+
+
+
+/* =====================================================
+   SPEAKING PRACTICE
+===================================================== */
+
+function startSpeakingPractice() {
+
+
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+
+    if (!SpeechRecognition) {
+
+        document.getElementById(
+            "speechResult"
+        ).textContent =
+            "Sorry! Your browser does not support speech recognition.";
+
+        return;
+
+    }
+
+
+    const recognition =
+        new SpeechRecognition();
+
+
+    recognition.lang =
+        "en-US";
+
+
+    recognition.interimResults =
+        false;
+
+
+    recognition.maxAlternatives =
+        1;
+
+
+    document.getElementById(
+        "speechResult"
+    ).textContent =
+        "🎤 Listening... Ab English sentence bolo.";
+
+
+    recognition.start();
+
+
+    recognition.onresult =
+        function(event) {
+
+
+            const spoken =
+                event.results[0][0]
+                    .transcript;
+
+
+            document.getElementById(
+                "speechResult"
+            ).textContent =
+                `You said: "${spoken}"`;
+
+
+            setTimeout(
+                () => {
+
+                    speakHindi(
+                        "Bahut badhiya! Speaking practice jaari rakho."
+                    );
+
+                },
+                300
+            );
+
+        };
+
+
+    recognition.onerror =
+        function() {
+
+            document.getElementById(
+                "speechResult"
+            ).textContent =
+                "Microphone se voice detect nahi hui. Please dobara try karo.";
+
+        };
+
+}
+
+
+
+/* =====================================================
+   GO HOME
+===================================================== */
+
+function goHome() {
+
+    speechSynthesis.cancel();
+
+
+    gameScreen.classList.add(
+        "hidden"
+    );
+
+
+    resultScreen.classList.add(
+        "hidden"
+    );
+
+
+    homeScreen.classList.remove(
+        "hidden"
+    );
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
